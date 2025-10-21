@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml"  href="svgs/book.svg" media="(prefers-color-scheme : light)">
+    <link rel="icon" type="image/svg+xml" href="svgs/light-book.svg" media="(prefers-color-scheme : dark)">  
+    <title>Library</title>
+</head>
+<body>
+    <header>
+        <h1>Library</h1>
+      <button class="add-book">Add Book <span> +</span></button>
+    </header>
+    <div class="add-book-container">
+    
+    </div>
+    <div class="form-container">
+        </div>
+<div class="book-details">
+    
+    <form class="book-form" action="">
+
+        <div class="close-form-container">
+        <p class="close-form">X</p>
+        </div>
+        <h3>Add Book</h3>
+
+        <input type="text" class="title" placeholder="Title" required>
+        <input type="text" class="author" placeholder="Author" required>
+        <input type="number" class="pages" placeholder="Pages" required>
+        <div class="is-read">
+            <label for="is-read">Have you read it?</label>
+            <input type="checkbox" name="" id="is-read" class="checkbox">
+        </div>
+        <button class="submit-btn" type="submit">Submit</button>
+    </form>
+
+
+       
+</div>
+    <div class="books-container">
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

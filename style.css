@@ -1,0 +1,274 @@
+:root{
+    --border : solid 1px white ;
+    --text-color : white;
+
+}
+
+
+body{
+   
+    background-color: rgb(90, 90, 90);
+    color: var(--text-color);
+    font-family: "Roboto Condensed", sans-serif ;
+    padding: 0 2rem;
+    user-select: none;
+}
+body::before{
+    content: "";
+    inset: 0;
+    z-index: -1;
+    background: url(svgs/pine-trees.svg) bottom/cover no-repeat;
+    position: fixed;
+}
+body.no-scroll{
+
+    overflow: hidden;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center ;
+    border-bottom: var(--border);
+}
+header>h1{
+    font-family: "BBH Sans Bartle", sans-serif;
+    letter-spacing: 4px;
+}
+
+
+.add-book{
+    width: 15rem;
+    height: 3rem;
+    padding: 0.8rem 0;
+    border-radius: 6px;
+    font-family: "BBH Sans Bartle", sans-serif ;
+    border: var(--border);
+    background-color:transparent;
+    color: var(--text-color);
+    font-size: large;
+    overflow: hidden; 
+    white-space: nowrap;
+    
+}
+.add-book-container{
+    text-align: center;
+    margin: 2rem;
+}
+.add-book>span{
+    display: inline-block;
+    transition: all 0.3s ease-in-out;
+}
+.add-book:hover>span{
+
+    transform: scale(2) translateY(-1.5px) translateX(2px) rotate(360deg);
+}
+
+.book-details{
+    width: 15rem;
+    height: auto;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: var(--border);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0.8);
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+
+}
+.book-details.active{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%,-50%) scale(1);
+}
+
+.book-form{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.book-form>h3{
+    font-family: "BBH Sans Bartle", sans-serif;
+    margin: 0;
+    font-size: 30px;
+}
+.book-form>input{
+    appearance:none ;
+    outline: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: large;
+    padding: 0.4rem 0 ;
+    width: 100%;
+    border-bottom: var(--border);
+    background-color: transparent;
+    text-indent: 15px;
+    
+}
+.book-form>input::placeholder{
+    font-size: large;
+    text-align: start;
+    color: rgba(255, 255, 255, 0.678);
+
+}
+input[type=number]::-webkit-inner-spin-button ,
+input[type=number]::-webkit-outer-spin-button{
+appearance: none;
+}
+
+.is-read{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: large
+}
+
+.checkbox{
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border-radius: 5px;
+    border: var(--border);
+    position: relative;
+
+}
+.checkbox:checked::after{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 12px;
+
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.submit-btn{
+    width: 100%;
+    padding: 0.8rem 0;
+    border-radius: 6px;
+    border: var(--border);
+    background-color:transparent;
+    color: var(--text-color);
+    font-size: large;
+}
+
+
+.close-form-container , .remove-book-container{
+    width: 100%;
+    text-align: right;
+
+}
+.close-form , .remove-book{
+    margin: 0;
+    font-size: larger;
+    cursor: default;
+    display: inline-block;
+    transition: all 0.1s ease-in-out;
+}
+.close-form:hover , .remove-book:hover{
+    transform: scale(1.5);
+}
+
+.form-container{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.397);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-container.active{
+    opacity: 1;
+    visibility: visible;
+
+}
+
+.books-container{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.book-shelf{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.507) ;
+    border-radius: 5px;
+    padding: 2rem ;
+    font-size: large;
+    background-color: rgba(0, 0, 0, 0.137);
+    transition: all 0.2s ease-in-out;
+    
+}
+.book-shelf:hover{
+    transform: scale(1.01);
+    border: var(--border);
+}
+
+.book-shelf>p:not(.read-status){
+    padding-bottom: 6px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.book-shelf>p:hover{
+    
+    border-bottom: var(--border);
+}
+
+.read-status{
+    border: 1px solid rgba(255, 255, 255, 0.507);
+    
+    padding: 10px;
+    border-radius: 5px;
+    transition: all 0.2s ease-in-out;
+
+}
+.read-status:hover{
+    padding: 10px 18px ;
+    border: var(--border);
+}
+
+.book-shelf>h2{
+    font-family: "BBH Sans Bartle", sans-serif;
+}
+
+@media screen and (max-width:650px){
+
+    header>h1{
+        font-size: larger;
+        margin: 0.5rem;
+    }
+
+    header{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+    }
+    .book-shelf>h2{
+        font-size: larger;
+    }
+
+}
